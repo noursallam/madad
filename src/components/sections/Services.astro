@@ -1,0 +1,86 @@
+---
+import SectionTitle from "../ui/SectionTitle.astro";
+import ServiceCard from "../ui/ServiceCard.astro";
+import Section from "./Section.astro";
+
+import c1 from "../../assets/pics/card-pic1.png";
+import c2 from "../../assets/pics/card-pic2.png";
+import c3 from "../../assets/pics/card-pic3.png";
+import c4 from "../../assets/pics/card-pic4.png";
+import c5 from "../../assets/pics/card-pic5.png";
+import c6 from "../../assets/pics/card-pic6.png";
+
+const cards = [
+  {
+    index: 1,
+    titleTop: "تحسين محركات",
+    titleBottom: "البحث SEO",
+    img: c1,
+    alt: "تحسين محركات البحث",
+    link: "#services",
+  },
+  {
+    index: 2,
+    titleTop: "الإعلانات",
+    titleBottom: "المدفوعة PPC",
+    img: c2,
+    alt: "الإعلانات المدفوعة",
+    link: "#services",
+  },
+  {
+    index: 3,
+    titleTop: "التسويق عبر",
+    titleBottom: "وسائل التواصل",
+    img: c3,
+    alt: "التسويق عبر وسائل التواصل",
+    link: "#services",
+  },
+  {
+    index: 1,
+    titleTop: "التسويق عبر",
+    titleBottom: "البريد الإلكتروني",
+    img: c4,
+    alt: "التسويق عبر البريد",
+    link: "#services",
+  },
+  {
+    index: 2,
+    titleTop: "إنتاج المحتوى",
+    titleBottom: "الإبداعي",
+    img: c5,
+    alt: "إنتاج المحتوى",
+    link: "#services",
+  },
+  {
+    index: 3,
+    titleTop: "التحليلات",
+    titleBottom: "والتتبع",
+    img: c6,
+    alt: "التحليلات والتتبع",
+    link: "#services",
+  },
+];
+
+const description =
+  "في مداد للخدمات الإعلانية، نقدم مجموعة متكاملة من الخدمات التسويقية لمساعدة الشركات على النمو والنجاح عبر الإنترنت. تشمل خدماتنا";
+---
+
+<Section id="services">
+  <div class="mt-[140px] mb-5">
+    <SectionTitle sectionTitle="خدماتنا" description={description} />
+    <div class="grid lg:grid-cols-2 lg:grid-rows-3 gap-10">
+      {
+        cards.map((card) => (
+          <ServiceCard
+            index={card.index}
+            titleTop={card.titleTop}
+            titleBottom={card.titleBottom}
+            img={card.img}
+            alt={card.alt}
+            link={card.link}
+          />
+        ))
+      }
+    </div>
+  </div>
+</Section>

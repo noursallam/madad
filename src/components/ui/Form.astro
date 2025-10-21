@@ -1,0 +1,157 @@
+---
+---
+
+<div
+  class="flex relative justify-center items-center p-[60px] bg-gradient-to-br from-[#F3F3F3] to-[#E8E8E8] rounded-[45px] shadow-lg"
+>
+  <div class="w-full max-w-2xl">
+    <div class="text-center mb-8">
+      <h3 class="text-2xl font-bold text-[var(--blue-dark)] mb-2">تواصل معنا</h3>
+      <p class="text-[var(--blue-navy)]">نحن هنا لمساعدتك في تحقيق أهدافك التسويقية</p>
+    </div>
+    
+    <form class="bg-white p-8 rounded-[25px] shadow-xl">
+      <div class="flex flex-col sm:flex-row gap-[35px] sm:items-center mb-8">
+        <div class="flex items-center gap-[14px]">
+          <input
+            type="radio"
+            id="checkbox1"
+            name="contact_type"
+            value="greeting"
+            class="form-radio text-black"
+            checked
+          />
+          <label for="checkbox1" class="text-[var(--blue-dark)] font-medium">قل مرحباً</label>
+        </div>
+        <div class="flex items-center gap-[14px]">
+          <input
+            type="radio"
+            id="checkbox2"
+            name="contact_type"
+            value="quote"
+            class="form-radio text-black"
+          />
+          <label for="checkbox2" class="flex items-center text-[var(--blue-dark)] font-medium"
+            >احصل على عرض سعر</label
+          >
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div>
+          <label for="name" class="block text-[var(--blue-dark)] mb-2 font-medium">الاسم*</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="الاسم الكامل"
+            class="w-full px-4 py-3 border-2 border-[var(--orange)] rounded-[14px] text-[var(--blue-dark)] outline-none focus:border-[var(--orange-dark)] focus:ring-2 focus:ring-[var(--orange)] focus:ring-opacity-20 transition-all duration-300"
+            required
+          />
+        </div>
+        
+        <div>
+          <label for="email" class="block text-[var(--blue-dark)] mb-2 font-medium">البريد الإلكتروني*</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="example@email.com"
+            class="w-full px-4 py-3 border-2 border-[var(--orange)] rounded-[14px] text-[var(--blue-dark)] outline-none focus:border-[var(--orange-dark)] focus:ring-2 focus:ring-[var(--orange)] focus:ring-opacity-20 transition-all duration-300"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="mb-6">
+        <label for="message" class="block text-[var(--blue-dark)] mb-2 font-medium">الرسالة*</label>
+        <textarea
+          id="message"
+          name="message"
+          placeholder="اكتب رسالتك هنا..."
+          class="w-full px-4 py-3 border-2 border-[var(--orange)] rounded-[14px] text-[var(--blue-dark)] outline-none focus:border-[var(--orange-dark)] focus:ring-2 focus:ring-[var(--orange)] focus:ring-opacity-20 transition-all duration-300 min-h-[120px] resize-none"
+          required
+        ></textarea>
+      </div>
+
+      <button type="submit" name="submit" class="btn-primary w-full text-lg py-4 hover:shadow-xl transition-all duration-300">
+        إرسال الرسالة
+      </button>
+    </form>
+  </div>
+</div>
+<style>
+  .form-radio {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--orange);
+    border-radius: 50%;
+    outline: none;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .form-radio:hover {
+    border-color: var(--orange-dark);
+    transform: scale(1.1);
+  }
+
+  .form-radio:before {
+    content: "";
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    background: var(--orange);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .form-radio:checked:before {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .form-radio:checked {
+    border-color: var(--orange-dark);
+    background: rgba(255, 122, 0, 0.1);
+  }
+</style>
+<script>
+  function formSetup() {
+    var cb1 = document.getElementById("checkbox1") as HTMLInputElement;
+    var cb2 = document.getElementById("checkbox2") as HTMLInputElement;
+    var message = document.getElementById("message") as HTMLTextAreaElement;
+
+    if (cb1 && cb2) {
+      cb1.checked = true;
+
+      cb2.addEventListener("change", function () {
+        if (cb2.checked) {
+          cb1.checked = false;
+          message.value = "نحن مهتمون بخدماتكم! يرجى التواصل معنا";
+        } else {
+          message.value = "";
+          cb1.checked = true;
+        }
+      });
+      
+      cb1.addEventListener("change", function () {
+        if (cb1.checked) {
+          cb2.checked = false;
+          message.value = "";
+        } else {
+          cb2.checked = true;
+          message.value = "نحن مهتمون بخدماتكم! يرجى التواصل معنا";
+        }
+      });
+    }
+  }
+
+  formSetup();
+  document.addEventListener("astro:after-swap", formSetup);
+</script>

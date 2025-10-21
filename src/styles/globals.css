@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+
+  @font-face {
+    font-family: "Grotesk";
+    src: url("/fonts/grotesk/SpaceGrotesk-Regular.woff"), format("woff");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Grotesk";
+    src: url("/fonts/grotesk/SpaceGrotesk-Medium.woff"), format("woff");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --orange: #FF7A00;
+    --orange-light: #FF9933;
+    --orange-dark: #E66D00;
+    --blue-dark: #1A2332;
+    --blue-darker: #0D1419;
+    --blue-navy: #243447;
+    --black: rgb(0, 0, 0);
+    --dark: #1A2332;
+    --white: #f3f3f3;
+    --accent: #FF7A00;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: "Alexandria", "Grotesk", sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-size: 20px;
+    direction: rtl;
+    font-family: "Alexandria", "Grotesk", sans-serif;
+  }
+
+    p {
+      font-size: 1rem;
+    }
+
+    h1 {
+      font-size: 3rem;
+      line-height: 120%;
+      font-weight: 500;
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 500;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      font-weight: 500;
+    }
+
+    h4 {
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        font-size: 16px;
+      }
+
+      p {
+        font-size: 1rem;
+      }
+
+      h1 {
+        font-size: 2.688rem;
+      }
+
+      h2 {
+        font-size: 2.25rem;
+      }
+
+      h3 {
+        font-size: 1.625rem;
+      }
+
+      h4 {
+        font-size: 1.125rem;
+      }
+    }
+  }
+
+  @layer components {
+    .btn-primary {
+      @apply bg-[var(--blue-dark)] text-white rounded-lg px-[35px] py-5 transition-all duration-300 hover:shadow-xl;
+    }
+    .btn-primary:hover {
+      @apply bg-[var(--orange)] text-white transform scale-105;
+    }
+
+    .btn-secondary {
+      @apply bg-transparent text-[var(--blue-dark)] px-[35px] py-5 rounded-lg border-2 border-solid border-[var(--orange)] transition-all duration-300;
+    }
+    .btn-secondary:hover {
+      @apply bg-[var(--orange)] text-white border-[var(--orange)] transform scale-105;
+    }
+
+    .btn-tertiary {
+      @apply bg-[var(--orange)] text-white rounded-lg px-[35px] py-5 transition-all duration-300 hover:shadow-xl;
+    }
+    .btn-tertiary:hover {
+      @apply bg-[var(--orange-dark)] text-white transform scale-105;
+    }
+
+    .orangehead {
+      @apply bg-[var(--orange)] text-white rounded-[7px] px-[7px];
+    }
+
+    .whitehead {
+      @apply bg-white text-[var(--blue-dark)] rounded-[7px] px-[7px];
+    }
+
+    .bluehead {
+      @apply bg-[var(--blue-dark)] text-white rounded-[7px] px-[7px];
+    }
+  }

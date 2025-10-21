@@ -1,0 +1,55 @@
+---
+import { Image } from "astro:assets";
+import Card from "../ui/Card.astro";
+import Section from "./Section.astro";
+
+const cards = [
+  {
+    index: 0,
+    title:
+      "لمطعم محلي، نفذنا حملة إعلانات مدفوعة مستهدفة أدت إلى زيادة بنسبة 50٪ في زيارات الموقع الإلكتروني وزيادة بنسبة 25٪ في المبيعات.",
+    link: "#cases",
+  },
+  {
+    index: 1,
+    title:
+      "لشركة برمجيات B2B، طورنا استراتيجية تحسين محركات البحث أدت إلى تصنيف في الصفحة الأولى للكلمات المفتاحية وزيادة بنسبة 200٪ في الزيارات العضوية.",
+    link: "#cases",
+  },
+  {
+    index: 1,
+    title:
+      "لسلسلة تجزئة وطنية، أنشأنا حملة تسويق عبر وسائل التواصل الاجتماعي زادت المتابعين بنسبة 25٪ وحققت زيادة بنسبة 20٪ في المبيعات الإلكترونية.",
+    link: "#cases",
+  },
+];
+
+import larrow from "../../assets/icon3.svg";
+import SectionTitle from "../ui/SectionTitle.astro";
+---
+
+<Section id="cases">
+  <SectionTitle
+    sectionTitle="أعمالنا"
+    description="استكشف أمثلة واقعية من نجاحاتنا المثبتة في التسويق الرقمي من خلال دراسات حالاتنا"
+  />
+  <div class="flex flex-col lg:flex-row justify-between rounded-[45px] p-1">
+    {
+      cards.map((card) => (
+        <Card>
+          <div class="flex p-[60px] h-full bg-dark text-white rounded-[45px] m-[1px]">
+            <div class="flex flex-col gap-5">
+              <p>{card.title}</p>
+              <a href={card.link} class="flex items-center gap-[15px]">
+                <span class="text-[var(--orange)]">معلومات المشروع</span>
+                <picture>
+                  <Image src={larrow} alt="Arrow pointing up right" />
+                </picture>
+              </a>
+            </div>
+          </div>
+        </Card>
+      ))
+    }
+  </div>
+</Section>

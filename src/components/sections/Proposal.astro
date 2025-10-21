@@ -1,0 +1,28 @@
+---
+import Card from "../ui/Card.astro";
+import Section from "./Section.astro";
+---
+
+<Section>
+  <Card>
+    <div
+      class="flex flex-col items-center text-center bg-gradient-to-br from-[#F3F3F3] to-[#E8E8E8] rounded-[45px] p-[60px] relative mt-[123px] mb-[163px] shadow-lg"
+    >
+      <div class="w-full max-w-4xl">
+        <h2 class="text-[var(--blue-dark)] text-4xl md:text-5xl font-bold mb-8">دعنا نحقق النجاح معاً</h2>
+        <p class="text-[var(--blue-dark)] text-xl md:text-2xl leading-relaxed mb-12 max-w-3xl mx-auto">
+          تواصل معنا اليوم لتعرف المزيد عن كيفية مساعدة خدماتنا التسويقية في نمو ونجاح عملك عبر الإنترنت. نحن هنا لمساعدتك في تحقيق أهدافك التجارية.
+        </p>
+        <button class="btn-primary text-xl px-12 py-6 hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+          احصل على عرضك المجاني
+        </button>
+      </div>
+      
+      <!-- Decorative elements without interfering with text -->
+      <div class="absolute top-8 right-8 w-16 h-16 bg-[var(--orange)] rounded-full opacity-20"></div>
+      <div class="absolute bottom-8 left-8 w-12 h-12 bg-[var(--blue-dark)] rounded-full opacity-20"></div>
+      <div class="absolute top-1/2 left-4 w-8 h-8 bg-[var(--orange)] rounded-full opacity-30"></div>
+      <div class="absolute top-1/3 right-12 w-6 h-6 bg-[var(--blue-dark)] rounded-full opacity-25"></div>
+    </div>
+  </Card>
+</Section>

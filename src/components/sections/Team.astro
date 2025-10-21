@@ -1,0 +1,93 @@
+---
+import SectionTitle from "../ui/SectionTitle.astro";
+import TeamCard from "../ui/TeamCard.astro";
+import Section from "./Section.astro";
+
+const description =
+  "تعرف على الفريق الماهر وذو الخبرة الذي يقف وراء استراتيجيات التسويق الرقمي الناجحة";
+
+import {
+  default as p1,
+  default as p2,
+  default as p3,
+  default as p4,
+  default as p5,
+  default as p6,
+} from "../../assets/pics/profile-pic.png";
+
+const team = [
+  {
+    pic: p1,
+    name: "أحمد السعيد",
+    role: "المدير التنفيذي",
+    description:
+      "أكثر من 5 سنوات من الخبرة في التسويق الرقمي وإدارة الحملات الإعلانية. متخصص في استراتيجيات النمو وتحليل الأداء",
+    link: "https://linkedin.com",
+  },
+  {
+    pic: p2,
+    name: "سارة محمود",
+    role: "مديرة التسويق",
+    description:
+      "خبرة واسعة في إدارة وسائل التواصل الاجتماعي وصناعة المحتوى الإبداعي. متخصصة في بناء استراتيجيات المحتوى",
+    link: "https://linkedin.com",
+  },
+  {
+    pic: p3,
+    name: "محمد الخطيب",
+    role: "أخصائي SEO",
+    description:
+      "متخصص في تحسين محركات البحث مع خبرة أكثر من 4 سنوات. ماهر في التحليل التقني وتحسين الأداء",
+    link: "https://linkedin.com",
+  },
+  {
+    pic: p4,
+    name: "ليلى أحمد",
+    role: "مصممة جرافيك",
+    description:
+      "مبدعة في التصميم البصري والهوية التجارية. متخصصة في تصميم الحملات الإعلانية وصناعة المحتوى المرئي",
+    link: "https://linkedin.com",
+  },
+  {
+    pic: p5,
+    name: "عمر فتحي",
+    role: "أخصائي إعلانات",
+    description:
+      "خبرة في إدارة الحملات الإعلانية المدفوعة على مختلف المنصات. متخصص في تحقيق أفضل عائد على الاستثمار",
+    link: "https://linkedin.com",
+  },
+  {
+    pic: p6,
+    name: "نور الدين",
+    role: "محلل بيانات",
+    description:
+      "خبير في تحليل البيانات التسويقية وقياس الأداء. متخصص في تحويل البيانات إلى استراتيجيات قابلة للتنفيذ",
+    link: "https://linkedin.com",
+  },
+];
+---
+
+<Section id="about">
+  <div class="mt-[140px]">
+    <SectionTitle sectionTitle="فريق العمل" description={description} />
+    <div
+      class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 grid-rows-2 gap-10"
+    >
+      {
+        team.map((member, index) => (
+          <TeamCard
+            key={index}
+            pic={member.pic}
+            name={member.name}
+            role={member.role}
+            description={member.description}
+            link={member.link}
+          />
+        ))
+      }
+    </div>
+    <div class="flex justify-end mt-10">
+      <button class="btn-primary">عرض جميع أعضاء الفريق</button>
+    </div>
+  </div>
+</Section>

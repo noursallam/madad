@@ -1,0 +1,28 @@
+---
+import Cases from "../components/sections/Cases.astro";
+import Contact from "../components/sections/Contact.astro";
+import Hero from "../components/sections/Hero.astro";
+import Process from "../components/sections/Process.astro";
+import Proposal from "../components/sections/Proposal.astro";
+import Services from "../components/sections/Services.astro";
+import Sponsors from "../components/sections/Sponsors.astro";
+import Team from "../components/sections/Team.astro";
+import Testimonials from "../components/sections/Testimonials.astro";
+import MainLayout from "../layouts/MainLayout.astro";
+import "../styles/globals.css";
+---
+
+<MainLayout
+  title="مداد للخدمات الإعلانية - وكالة إعلانية متكاملة"
+  description="مداد للخدمات الإعلانية هي وكالة إعلانية متخصصة في التسويق الرقمي وإدارة الحملات الإعلانية. نقدم خدمات متكاملة من التخطيط الاستراتيجي إلى التنفيذ والمتابعة"
+>
+  <Hero />
+  <Sponsors />
+  <Services />
+  <Proposal />
+  <Cases />
+  <Process />
+  <Team />
+  <Testimonials />
+  <Contact />
+</MainLayout>
